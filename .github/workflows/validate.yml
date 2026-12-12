@@ -1,0 +1,29 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan .env contoh
+        run: cp .env.example .env
+
+      - name: Validasi compose.yaml
+        run: docker compose config -q
+
+      - name: Pastikan rahasia tidak ikut ter-commit
+        run: |
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::File .env berisi rahasia tidak boleh masuk repo!"
+            exit 1
+          fi
+          echo "Aman: .env tidak ter-track."

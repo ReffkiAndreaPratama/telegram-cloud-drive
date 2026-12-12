@@ -1,0 +1,10 @@
+[teldrive]
+type = teldrive
+# Ganti dengan alamat Teldrive-mu (lokal atau domain kalau sudah pakai reverse proxy)
+api_host = http://127.0.0.1:8090
+# Buat API key di UI Teldrive, lalu tempel di sini
+api_key = ISI_API_KEY_DARI_UI_TELDRIVE
+# Ukuran chunk upload, rentang yang didukung 64Mi-2000Mi (default 512Mi)
+chunk_size = 512Mi
+upload_concurrency = 2
+hash_enabled = true

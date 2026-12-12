@@ -1,0 +1,4 @@
+.env
+rclone.conf
+backups/
+*.log
